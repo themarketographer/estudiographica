@@ -704,3 +704,45 @@ body.con-barra .wrap{padding-bottom:110px}
 .pg-jornada .slider-block--main .range-labels{display:flex}
 @media(prefers-reduced-motion:reduce){.tier-chip:active{transform:none}}
 @media(max-width:880px){.pg-jornada .container>.card:has(.left-col) .right-col .btn-img{display:none}}
+
+/* ==========================================================================
+   /precios en celular, ronda 3: sin panel oscuro arriba (su detalle vive en la
+   barra flotante expandible), selector y extras en menos altura.
+   ========================================================================== */
+@media(max-width:880px){
+  .pg-precios .container>.card:has(.left-col) .right-col{display:none}
+  .pg-precios .container>.card:has(.left-col){padding:8px}
+  .pg-precios .left-col{padding:6px 4px 4px}
+  .pg-precios .slider-block{padding:12px 16px 14px;margin-bottom:10px;border-radius:22px}
+  .pg-precios .slider-head{margin-bottom:8px}
+  .pg-precios .slider-value{font-size:19px}
+  .pg-precios .slider-label{font-size:14px}
+  /* barra y rangos en una sola fila: 8 ━━●━━ 24 */
+  .pg-precios .slider-block:has(input[type=range]){display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"head head head" "min bar max" "tip tip tip";column-gap:12px;align-items:center}
+  .pg-precios .slider-block:has(input[type=range]) .slider-head{grid-area:head}
+  .pg-precios .slider-block:has(input[type=range]) input[type=range]{grid-area:bar;width:100%;margin:0}
+  .pg-precios .range-labels{display:contents}
+  .pg-precios .range-labels span{font-size:12.5px;font-weight:600}
+  .pg-precios .range-labels span:first-child{grid-area:min}
+  .pg-precios .range-labels span:last-child{grid-area:max}
+  .pg-precios .rango-tip{grid-area:tip;margin-top:6px;font-size:12px}
+  .pg-precios .dur-chips{gap:6px}
+  .pg-precios .dur-chip{padding:9px 16px;font-size:13.5px}
+  .pg-precios .checkbox-row{padding:11px 14px;border-radius:16px;gap:12px}
+  /* extras: una sola linea por extra */
+  .pg-precios .extras-block{margin-top:14px}
+  .pg-precios .extras-title{font-size:14px;margin:0 2px 2px}
+  .pg-precios .extra-row{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"chk head price info" ". step step step" ". desc desc desc";column-gap:10px;align-items:center;padding:9px 12px;margin-top:7px;border-radius:16px}
+  .pg-precios .extra-row:hover{transform:none}
+  .pg-precios .extra-row>.check-square{width:24px;height:24px}
+  .pg-precios .extra-head{gap:8px;align-items:center}
+  .pg-precios .extra-ico{width:20px;height:20px}
+  .pg-precios .extra-ico svg{width:20px;height:20px}
+  .pg-precios .extra-name{font-size:14.5px;line-height:1.2}
+  .pg-precios .extra-foot{display:contents}
+  .pg-precios .extra-price{grid-area:price;font-size:13.5px}
+  .pg-precios .extra-stepper{grid-area:step;justify-self:end;margin-top:8px}
+  .pg-precios .extra-stepper button{width:30px;height:30px}
+  .pg-precios .extra-info{width:30px;height:30px;font-size:13px}
+  .pg-precios .extra-desc{grid-area:desc;margin-top:8px;font-size:13.5px}
+}

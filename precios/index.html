@@ -179,12 +179,31 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
      reservar siempre visible abajo, para no tener que deslizar hasta el
      final cada vez que se ajusta algo. En desktop se oculta sola (ver
      funnel-ux.css): ahí el precio ya está siempre visible al costado. -->
+<div class="eg-sheet-veil" id="egSheetVeil"></div>
 <div class="eg-sticky-bar" id="egStickyBar">
-  <div class="eg-sticky-info">
-    <span class="eg-sticky-name" id="egStickyName">Paquete Estándar</span>
-    <span class="eg-sticky-price" id="egStickyPrice">Bs. 1020</span>
+  <div class="eg-sheet" id="egSheet">
+    <div class="eg-sheet-in">
+      <div class="eg-sheet-scroll">
+        <p class="eg-sheet-title">Tu cotización incluye</p>
+        <ul class="eg-sheet-list" id="egSheetList"></ul>
+        <p class="eg-sheet-note">Precio referencial. Se confirma en tu sesión.</p>
+        <div class="eg-sheet-actions">
+          <button type="button" class="eg-sheet-img" id="btnImg2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Descargar cotización en imagen<small>Válida por 24 horas</small></span></button>
+          <a class="eg-sheet-wa" id="egSheetWa" href="#" target="_blank" rel="noopener">o pídelo directo por WhatsApp</a>
+        </div>
+      </div>
+    </div>
   </div>
-  <button class="eg-sticky-btn" id="egStickyBtn" type="button">Reservar</button>
+  <div class="eg-sticky-row">
+    <button type="button" class="eg-sticky-info" id="egStickyToggle" aria-expanded="false" aria-controls="egSheet" aria-label="Ver qué incluye tu cotización">
+      <span class="eg-sticky-txt">
+        <span class="eg-sticky-name" id="egStickyName">Paquete Estándar</span>
+        <span class="eg-sticky-price" id="egStickyPrice">Bs. 1020</span>
+      </span>
+      <span class="eg-sticky-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span>
+    </button>
+    <button class="eg-sticky-btn" id="egStickyBtn" type="button">Reservar</button>
+  </div>
 </div>
 
 <script>
@@ -268,6 +287,24 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
     var egStickyName = document.getElementById('egStickyName');
     var egStickyPrice = document.getElementById('egStickyPrice');
     var egStickyBtn = document.getElementById('egStickyBtn');
+    var egStickyBar = document.getElementById('egStickyBar');
+    var egStickyToggle = document.getElementById('egStickyToggle');
+    var egSheetVeil = document.getElementById('egSheetVeil');
+    var egSheetList = document.getElementById('egSheetList');
+    var egSheetWa = document.getElementById('egSheetWa');
+
+    // Barra flotante expandible (celular): al tocar la flecha se abre el detalle
+    // de la cotización (qué incluye + descargar imagen + WhatsApp) sobre la misma barra.
+    function abrirSheet(abrir) {
+      egStickyBar.classList.toggle('open', abrir);
+      egSheetVeil.classList.toggle('on', abrir);
+      egStickyToggle.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      egStickyToggle.setAttribute('aria-label', abrir ? 'Ocultar el detalle de tu cotización' : 'Ver qué incluye tu cotización');
+    }
+    egStickyToggle.addEventListener('click', function () { abrirSheet(!egStickyBar.classList.contains('open')); });
+    egSheetVeil.addEventListener('click', function () { abrirSheet(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') abrirSheet(false); });
+    egStickyBtn.addEventListener('click', function () { abrirSheet(false); });
 
     // Guarda el paquete configurado para que /contrato lo lea y lo escriba
     // solo dentro del contrato. Se actualiza en cada render, así que
@@ -524,6 +561,8 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
 
         guardarPaquete({ tipo: 'plan', paquete: pdata.paquete, precio: pPrecioFinal, fotos: planFotos, duracion: duracion, reels: addVideo ? reels : 0, extras: extrasNombres.join(', ') });
       }
+      egSheetList.innerHTML = benefitsList.innerHTML;
+      egSheetWa.href = waLink.href;
       revisarVerMas();
     }
 
@@ -567,7 +606,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
 
     // ── Descargar resumen como imagen (PNG dibujado en canvas, sin librerías) ──
     // Replica la tarjeta oscura: halo amarillo, "ceja" del paquete y checks amarillos.
-    document.getElementById('btnImg').addEventListener('click', function () {
+    function descargarImagen() {
       var nombre = 'resumen-' + paqueteName.textContent.toLowerCase().replace(/\s+/g, '-') + '.png';
       var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       // iOS Safari ignora "download": se abre la imagen en pestaña nueva (mantener presionada → Guardar).
@@ -653,7 +692,9 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
           setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
         }, 'image/png');
       });
-    });
+    }
+    document.getElementById('btnImg').addEventListener('click', descargarImagen);
+    document.getElementById('btnImg2').addEventListener('click', descargarImagen);
 
     render();
 
@@ -696,6 +737,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
           return getComputedStyle(b).visibility === 'visible';
         });
         bar.style.display = modalAbierto ? 'none' : '';
+        if (modalAbierto) abrirSheet(false);
       }
       var mo = new MutationObserver(syncStickyBarWithModal);
       mo.observe(document.body, {
