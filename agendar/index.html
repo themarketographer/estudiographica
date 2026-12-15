@@ -6,7 +6,7 @@
 <title>Agenda tu reunión · Estudio Graphica</title>
 <meta name="description" content="Elige día y hora para tu reunión con Estudio Graphica." />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="theme-color" content="#181818" />
+<meta name="theme-color" content="#f8f8f8" />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -47,16 +47,19 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 </script>
 <!-- TikTok Pixel Code End -->
 <script src="/assets/js/tracking.js"></script>
+<link rel="stylesheet" href="/assets/css/eg-ui.css" />
 <style>
-  html,body{margin:0;background:#181818;color:#f2f2f2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-  .ag{max-width:980px;margin:0 auto;padding:28px 16px 48px}
-  .ag h1{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 8px}
-  .ag p{margin:0 0 20px;color:#b9b9b9}
-  #cal-agendar{min-height:640px;background:#fff;border-radius:14px;overflow:hidden}
+  html,body{margin:0;background:var(--paper,#f8f8f8);color:var(--ink,#181818);font-family:var(--f,system-ui,sans-serif)}
+  .ag{max-width:980px;margin:0 auto;padding:24px 16px 40px}
+  .ag-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--ink,#181818);font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:var(--y,#ffdd5a);text-decoration-thickness:2px;text-underline-offset:5px}
+  .ag h1{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:0 0 8px;letter-spacing:-.03em}
+  .ag p{margin:0 0 20px;font-size:16px;line-height:1.5;color:#4a473f;max-width:46ch}
+  #cal-agendar{min-height:640px;background:#fff;border:1px solid var(--hair,#e3e0d4);border-radius:24px;overflow:hidden}
 </style>
 </head>
 <body>
 <main class="ag">
+  <a class="ag-back" href="/">Volver al inicio</a>
   <h1>Elige tu horario</h1>
   <p>Reunión de 30 minutos con Estudio Graphica. Selecciona el día y la hora que te queden mejor.</p>
   <div id="cal-agendar"></div>

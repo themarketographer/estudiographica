@@ -11,35 +11,35 @@
 @font-face{font-family:'EG Firma';src:url(/fonts/mrs-saint-delafield.woff2) format('woff2');font-display:swap}
 html,body{height:100%;margin:0;overscroll-behavior:none}
 body{display:flex;flex-direction:column;background:var(--paper,#f8f8f8);color:var(--ink,#181818);font-family:var(--f,system-ui,sans-serif);padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));gap:14px;touch-action:none}
-h1{font-size:20px;line-height:1.15;margin:0;letter-spacing:-.02em}
-p{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted,#666)}
+h1{font-size:22px;line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0;font-size:15px;line-height:1.45;color:#4a473f}
 .pad{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
-.caja{position:relative;width:100%;background:#fff;border:1px solid var(--hair,#e6e6e6);border-radius:22px;box-shadow:0 20px 40px -28px rgba(24,24,24,.4);overflow:hidden}
+.caja{position:relative;width:100%;background:#fff;border:1px solid var(--hair,#e6e6e6);border-radius:22px;overflow:hidden}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-.linea{position:absolute;left:6%;right:6%;bottom:22%;border-bottom:1.5px solid rgba(24,24,24,.2);pointer-events:none}
-.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(24,24,24,.22);font:400 44px/1 'EG Firma','Segoe Script',cursive;pointer-events:none;transition:opacity .2s}
+.linea{position:absolute;left:6%;right:6%;bottom:22%;border-bottom:1.5px solid #d6d2c4;pointer-events:none}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfcabb;font:400 44px/1 'EG Firma','Segoe Script',cursive;pointer-events:none;transition:opacity .2s}
 .ph.off{opacity:0}
 .btns{display:flex;gap:10px}
 button{font:600 16px/1 var(--f,system-ui);min-height:54px;border-radius:999px;border:0;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1),opacity .2s}
 button:active{transform:scale(.97)}
 #borrar{flex:0 0 auto;padding:0 22px;background:#fff;border:1px solid var(--hair,#e6e6e6);color:var(--ink,#181818)}
-#enviar{flex:1;background:var(--ink,#181818);color:var(--y,#ffdd5a)}
-#enviar:disabled{opacity:.35}
+#enviar{flex:1;background:var(--y,#ffdd5a);color:var(--ink,#181818)}
+#enviar:disabled{background:#e3e0d4;color:#4a473f}
 .fin{flex:1;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
 .fin h1{font-size:26px}
-.fin .disco{width:84px;height:84px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(150deg,#ffe888,var(--y,#ffdd5a) 55%,#ffd13a);box-shadow:0 22px 40px -20px rgba(180,138,0,.7)}
+.fin .disco{width:84px;height:84px;border-radius:28px;display:grid;place-items:center;background:var(--y,#ffdd5a)}
 body.listo .disco{animation:sube .4s cubic-bezier(.23,1,.32,1) backwards}
 body.listo .fin h1,body.listo .fin p{animation:sube .4s cubic-bezier(.23,1,.32,1) .08s backwards}
 @keyframes sube{from{opacity:0;transform:translateY(10px) scale(.97)}}
-.hint{font-size:12.5px;text-align:center;color:var(--muted,#666)}
+.hint{font-size:12.5px;text-align:center;color:#4a473f}
 body.listo .pad,body.listo .btns,body.listo .cab{display:none}
 body.listo .fin{display:flex}
-#err{color:var(--err,#b3261e);font-size:14px;min-height:18px}
+#err{color:var(--ink,#181818);font-weight:600;font-size:14px;min-height:18px}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}body.listo .disco,body.listo .fin h1,body.listo .fin p{animation:none}}
 </style>
 </head>
 <body>
-<div class="cab"><h1>Firma con el dedo</h1></div>
+<div class="cab"><h1>Firma con el dedo</h1><p>Dibuja tu firma sobre la línea y toca Enviar.</p></div>
 <div class="pad"><div class="caja" id="caja"><canvas id="c"></canvas><div class="linea"></div></div></div>
 <div id="err" role="alert"></div>
 <div class="btns"><button type="button" id="borrar">Borrar</button><button type="button" id="enviar" disabled>Enviar firma</button></div>
