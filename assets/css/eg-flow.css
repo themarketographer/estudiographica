@@ -161,3 +161,24 @@ html.egf-lock{overflow:hidden}
 /* Contrato: resaltados en amarillo, sin rosados; sin enlace de pie */
 .pg-contrato .pulso,.pg-contrato .faltan,.pg-contrato mark,.pg-contrato .hueco{background:var(--y);color:var(--ink)}
 .pg-contrato .back-link,.pg-contrato .gx-after{display:none}
+
+/* /precios: pedir por WhatsApp a la vista, con el ícono de "Escríbenos" */
+.eg-sticky-wa{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.eg-sticky-wa:active{transform:scale(.94)}
+.pg-precios .eg-sheet-wa{display:flex;gap:10px;margin-top:10px;padding:0 24px;text-decoration:none;font-weight:600;font-size:16px;color:var(--ink)}
+.pg-precios .eg-sheet-wa svg{flex:none}
+@media(max-width:880px){
+  .eg-sticky-row{gap:8px;padding-left:18px}
+  .eg-sticky-info{min-width:0;flex:1}
+  .eg-sticky-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .eg-sticky-wa{width:48px;height:48px}
+  .eg-sticky-btn{padding:0 20px}
+  /* cabecera corta para que el selector quede a la vista en la primera pantalla */
+  .pg-precios .header{padding-top:84px;padding-bottom:0}
+  .pg-precios .header .pg-ico,.pg-precios .header .intro{display:none}
+  .pg-precios .header .page-title{font-size:clamp(26px,8vw,34px);line-height:1.08;margin:0 auto 6px}
+  .pg-precios .steps:has(.egf-prog){margin-top:6px;margin-bottom:6px}
+}
+@media(max-width:350px){.eg-sticky-price{font-size:23px}.eg-sticky-btn{padding:0 16px;font-size:14px}}
+/* barra de precio: oscura para que se vea, sin aro ni resplandor amarillo */
+.eg-sticky-bar{box-shadow:0 14px 30px -14px rgba(24,24,24,.55)!important;border:0!important}
