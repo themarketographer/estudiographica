@@ -825,10 +825,10 @@ body.con-barra .wrap{padding-bottom:110px}
   .pg-precios .slider-track::after{display:none}
   .pg-precios .slider-track{gap:6px}
   .pg-precios .dial{display:block;position:relative;min-width:0;height:64px;touch-action:pan-x;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
-  .pg-precios .dial-scroll{display:flex;align-items:flex-end;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:grab}
+  .pg-precios .dial-scroll{display:flex;align-items:flex-end;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:grab}
   .pg-precios .dial-scroll::-webkit-scrollbar{display:none}
-  .pg-precios .dial-sp{flex:0 0 calc(50% - 7px);height:1px}
-  .pg-precios .dial-t{position:relative;flex:0 0 14px;height:20px;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+  .pg-precios .dial-sp{flex:0 0 calc(50% - 5px);height:1px}
+  .pg-precios .dial-t{position:relative;flex:0 0 10px;height:20px;display:block}
   .pg-precios .dial-t::before{content:"";position:absolute;left:50%;bottom:6px;width:2px;height:12px;margin-left:-1px;border-radius:2px;background:rgba(24,24,24,.35);transition:background .15s,height .15s}
   .pg-precios .dial-t.big{height:36px}
   .pg-precios .dial-t.big::before{height:22px;background:rgba(24,24,24,.6)}
