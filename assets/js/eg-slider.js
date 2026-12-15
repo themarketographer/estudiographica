@@ -60,7 +60,7 @@
   }
   function sync() { todos.forEach(function (f) { f(); }); }
   function init() {
-    document.querySelectorAll('.pg-precios .sl-rail input[type=range]').forEach(armar);
+    document.querySelectorAll('.pg-precios .sl-rail input[type=range],#precios .sl-rail input[type=range]').forEach(armar);
     // la cantidad se copia por código al cambiar de pestaña: EGUI.syncRanges se llama entonces
     if (window.EGUI && EGUI.syncRanges && !EGUI.__slPatch) {
       EGUI.__slPatch = true;
