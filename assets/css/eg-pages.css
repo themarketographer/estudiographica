@@ -794,3 +794,26 @@ body.con-barra .wrap{padding-bottom:110px}
   .pg-precios .slider-value small{font-size:14px}
   .pg-precios .extra-name{font-size:13.5px}
 }
+
+/* Ronda 4: taglines mas chicos, selector con zona de toque amplia y escala de marcas */
+.slider-value.bump{animation:valBump .28s var(--ease)}
+@keyframes valBump{40%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.slider-value.bump{animation:none}}
+@media(max-width:880px){
+  .pg-precios .toggle button .tab-txt small{font-size:10.5px;line-height:1;opacity:.7}
+  .pg-precios .toggle button .tab-txt{gap:2px}
+  .pg-precios .toggle button{padding:8px 14px 8px 12px}
+  .pg-precios .slider-track{position:relative}
+  /* zona de toque de 48px de alto, la barra visible sigue de 14px */
+  .pg-precios .slider-track input[type=range]{height:48px;width:calc(100% + 34px);margin:0 -17px;box-sizing:border-box;padding:17px;background-clip:content-box;border-radius:24px;touch-action:pan-y}
+  /* escala de marcas bajo la barra: cada marca es un valor */
+  .pg-precios .slider-track::after{content:"";position:absolute;left:76px;right:76px;bottom:-7px;height:7px;background-image:linear-gradient(90deg,rgba(24,24,24,.38) 1.5px,transparent 1.5px);background-size:calc((100% - 1.5px)/var(--n,10)) 100%;background-repeat:repeat-x;pointer-events:none;opacity:.9}
+  .pg-precios .slider-block:not(.slider-block--main) .slider-track::after{display:none}
+  .pg-precios .rango-tip{margin-top:16px}
+}
+
+/* Ronda 4: zonas de toque de 44px sin cambiar el aspecto (ergonomía del pulgar) */
+@media(max-width:880px){
+  .nav .brand,.pg-precios .extra-info,.split-hint-link,.wa-link,footer a,.crumbs a,.breadcrumb a,nav[aria-label*="migas" i] a{position:relative}
+  .nav .brand::after,.pg-precios .extra-info::after,.split-hint-link::after,.wa-link::after,footer a::after,.crumbs a::after,.breadcrumb a::after,nav[aria-label*="migas" i] a::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:calc(100% + 16px);min-height:44px;translate:0 -50%}
+}
