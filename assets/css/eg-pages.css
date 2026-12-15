@@ -750,7 +750,7 @@ body.con-barra .wrap{padding-bottom:110px}
   .pg-precios .slider-track input[type=range]::-webkit-slider-thumb{width:40px;height:40px;border-width:8px}
   body:not(.sl-usado) .pg-precios .slider-block--main input[type=range]::-webkit-slider-thumb{animation:thumbPulse 1.6s ease-out infinite}
   @keyframes thumbPulse{0%{box-shadow:0 8px 18px -6px rgba(24,24,24,.5),0 0 0 0 rgba(24,24,24,.45)}70%,100%{box-shadow:0 8px 18px -6px rgba(24,24,24,.5),0 0 0 14px rgba(24,24,24,0)}}
-  .pg-precios .range-labels{margin:8px 56px 0;font-size:12px}
+  .pg-precios .range-labels{margin:8px 56px 0;font-size:12.5px}
   .pg-precios .range-labels span{font-weight:600}
   .pg-precios .rango-tip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:12px;padding:9px 10px 9px 14px;border:0;border-radius:14px;background:rgba(24,24,24,.08);color:var(--ink);font:500 12.5px/1.25 var(--f);text-align:left;cursor:pointer}
   .pg-precios .rango-tip b{flex:none;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--y);font-weight:600;font-size:12px}
@@ -778,4 +778,19 @@ body.con-barra .wrap{padding-bottom:110px}
   .pg-precios .extra-row.open .extra-info svg{transform:rotate(180deg)}
   .pg-precios .extra-desc{display:block;grid-area:desc;margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
   .pg-precios .extra-row.open .extra-desc{white-space:normal;overflow:visible;margin-top:6px;animation:benIn .3s var(--ease,cubic-bezier(.23,1,.32,1)) backwards}
+}
+
+/* Pantallas angostas: etiquetas que no desplazan botones ni agrandan bloques */
+@media(max-width:880px){
+  .pg-precios .toggle button .tab-txt{white-space:nowrap}
+  .pg-precios .toggle button{min-width:0}
+}
+@media(max-width:360px){
+  .pg-precios .toggle button svg{display:none}
+  .pg-precios .toggle button{padding:10px 12px}
+  .pg-precios .toggle button .tab-txt b{font-size:13px}
+  .pg-precios .slider-hint{display:none}
+  .pg-precios .slider-value{font-size:32px}
+  .pg-precios .slider-value small{font-size:14px}
+  .pg-precios .extra-name{font-size:13.5px}
 }

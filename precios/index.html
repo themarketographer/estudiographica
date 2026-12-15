@@ -98,8 +98,8 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
 
 <div class="toggle-wrap">
   <div class="toggle">
-    <button id="tabSesion" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2a1 1 0 0 0 .9-.55l.5-1A1 1 0 0 1 10 4h4a1 1 0 0 1 .9.55l.5 1a1 1 0 0 0 .9.55h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg><span class="tab-txt"><b>Sesión de Fotos</b><small>Una visita, pago único</small></span></button>
-    <button id="tabPlan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="tab-txt"><b>Plan Mensual</b><small>Una visita cada mes</small></span></button>
+    <button id="tabSesion" class="active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2a1 1 0 0 0 .9-.55l.5-1A1 1 0 0 1 10 4h4a1 1 0 0 1 .9.55l.5 1a1 1 0 0 0 .9.55h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.4"/></svg><span class="tab-txt"><b>Sesión de Fotos</b><small>Pago único</small></span></button>
+    <button id="tabPlan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="tab-txt"><b>Plan Mensual</b><small>Pago cada mes</small></span></button>
   </div>
   <p class="toggle-desc" id="toggleDesc" aria-live="polite"></p>
 </div>
@@ -114,8 +114,8 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
             <span class="slider-lbl"><span class="slider-label">Cantidad de fotos</span><span class="slider-hint">Desliza o usa los botones</span></span>
             <span class="slider-value" id="fotosValue">15 fotos</span>
           </div>
-          <div class="slider-track"><button type="button" class="sl-step" data-step="-1" aria-label="Una menos">−</button><input type="range" id="fotosSlider" aria-label="Cantidad de fotos" min="8" max="24" step="1" value="15" /><button type="button" class="sl-step" data-step="1" aria-label="Una más">+</button></div>
-          <div class="range-labels"><span>8 mínimo</span><span>24 máximo</span></div>
+          <div class="slider-track"><button type="button" class="sl-step" data-step="-1" aria-label="Una menos">−</button><input type="range" id="fotosSlider" aria-label="Cantidad de fotos" min="8" max="50" step="1" value="15" /><button type="button" class="sl-step" data-step="1" aria-label="Una más">+</button></div>
+          <div class="range-labels"><span>8</span><span>50</span></div>
           <button type="button" class="rango-tip" id="tipSesion" data-set="15">La mayoría de restaurantes elige 15 fotos <b>Elegir 15</b></button>
         </div>
       </div>
@@ -128,7 +128,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
             <span class="slider-value" id="planFotosValue">16 fotos/mes</span>
           </div>
           <div class="slider-track"><button type="button" class="sl-step" data-step="-1" aria-label="Una menos">−</button><input type="range" id="planFotosSlider" aria-label="Fotos mensuales" min="8" max="26" step="1" value="16" /><button type="button" class="sl-step" data-step="1" aria-label="Una más">+</button></div>
-          <div class="range-labels"><span>8 mínimo</span><span>26 máximo</span></div>
+          <div class="range-labels"><span>8</span><span>26</span></div>
         </div>
         <div class="slider-block">
           <div class="slider-head"><span class="slider-label">Duración del plan</span></div>
@@ -148,7 +148,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
             <span class="slider-value" id="reelsValue">4 videos publicitarios por mes</span>
           </div>
 <div class="slider-track"><button type="button" class="sl-step" data-step="-1" aria-label="Una menos">−</button><input type="range" id="reelsSlider" aria-label="Videos publicitarios por mes" min="4" max="12" step="1" value="4" /><button type="button" class="sl-step" data-step="1" aria-label="Una más">+</button></div>
-          <div class="range-labels"><span>4 mínimo</span><span>12 máximo</span></div>
+          <div class="range-labels"><span>4</span><span>12</span></div>
         </div>
       </div>
 
@@ -297,6 +297,16 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
     var egSheetList = document.getElementById('egSheetList');
     var egSheetWa = document.getElementById('egSheetWa');
 
+    // Lista del detalle: cada beneficio con su icono de lineas, que se dibuja al abrir la barra.
+    function pintarSheet() {
+      var html = '';
+      Array.prototype.forEach.call(benefitsList.querySelectorAll('li'), function (li, i) {
+        var t = li.textContent.trim();
+        html += '<li style="--i:' + i + '"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="' + iconoDe(t) + '"/></svg></span><span>' + t + '</span></li>';
+      });
+      egSheetList.innerHTML = html;
+    }
+
     // Barra flotante expandible (celular): al tocar la flecha se abre el detalle
     // de la cotización (qué incluye + descargar imagen + WhatsApp) sobre la misma barra.
     function abrirSheet(abrir) {
@@ -317,7 +327,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
     // Deslizar la barra hacia arriba la abre y hacia abajo la cierra.
     (function () {
       var y0 = null;
-      egStickyBar.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; }, { passive: true });
+      egStickyBar.addEventListener('touchstart', function (e) { y0 = e.target.closest('.eg-sheet-scroll') ? null : e.touches[0].clientY; }, { passive: true });
       egStickyBar.addEventListener('touchend', function (e) {
         if (y0 === null) return;
         var dy = e.changedTouches[0].clientY - y0; y0 = null;
@@ -587,7 +597,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
       }
       pintarDesc();
       window.egPulsoBarra();
-      egSheetList.innerHTML = benefitsList.innerHTML;
+      pintarSheet();
       egSheetWa.href = waLink.href;
       revisarVerMas();
     }
