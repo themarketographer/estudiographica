@@ -806,9 +806,6 @@ body.con-barra .wrap{padding-bottom:110px}
   .pg-precios .slider-track{position:relative}
   /* zona de toque de 48px de alto, la barra visible sigue de 14px */
   .pg-precios .slider-track input[type=range]{height:48px;width:calc(100% + 34px);margin:0 -17px;box-sizing:border-box;padding:17px;background-clip:content-box;border-radius:24px;touch-action:pan-y}
-  /* escala de marcas bajo la barra: cada marca es un valor */
-  .pg-precios .slider-track::after{content:"";position:absolute;left:76px;right:76px;bottom:-7px;height:7px;background-image:linear-gradient(90deg,rgba(24,24,24,.38) 1.5px,transparent 1.5px);background-size:calc((100% - 1.5px)/var(--n,10)) 100%;background-repeat:repeat-x;pointer-events:none;opacity:.9}
-  .pg-precios .slider-block:not(.slider-block--main) .slider-track::after{display:none}
   .pg-precios .rango-tip{margin-top:16px}
 }
 
@@ -818,29 +815,44 @@ body.con-barra .wrap{padding-bottom:110px}
   .nav .brand::after,.pg-precios .extra-info::after,.split-hint-link::after,.wa-link::after,footer a::after,.crumbs a::after,.breadcrumb a::after,nav[aria-label*="migas" i] a::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:calc(100% + 16px);min-height:44px;translate:0 -50%}
 }
 
-/* Ronda 5: dial horizontal en lugar de slider (celular) */
-.dial{display:none}
+/* Ronda 6: slider delgado, fácil de agarrar, con escala de marcas y vibración */
+.sl-ticks{display:none}
 @media(max-width:880px){
-  .pg-precios .slider-track input[type=range]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;padding:0;overflow:hidden}
-  .pg-precios .slider-track::after{display:none}
-  .pg-precios .slider-track{gap:6px}
-  .pg-precios .dial{display:block;position:relative;min-width:0;height:64px;touch-action:pan-x;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
-  .pg-precios .dial-scroll{display:flex;align-items:flex-end;height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:grab}
-  .pg-precios .dial-scroll::-webkit-scrollbar{display:none}
-  .pg-precios .dial-sp{flex:0 0 calc(50% - 5px);height:1px}
-  .pg-precios .dial-t{position:relative;flex:0 0 10px;height:20px;display:block}
-  .pg-precios .dial-t::before{content:"";position:absolute;left:50%;bottom:6px;width:2px;height:12px;margin-left:-1px;border-radius:2px;background:rgba(24,24,24,.35);transition:background .15s,height .15s}
-  .pg-precios .dial-t.big{height:36px}
-  .pg-precios .dial-t.big::before{height:22px;background:rgba(24,24,24,.6)}
-  .pg-precios .dial-t.big::after{content:attr(data-n);position:absolute;left:50%;bottom:34px;translate:-50% 0;font:600 11px/1 var(--f);color:rgba(24,24,24,.6);font-variant-numeric:tabular-nums}
-  .pg-precios .dial-t.on::before{background:var(--ink)}
-  /* marca central fija, siempre visible */
-  .pg-precios .dial::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:40px;margin-left:-2px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--y);pointer-events:none}
-  .pg-precios .dial::before{content:"";position:absolute;left:50%;bottom:46px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0;pointer-events:none;z-index:1}
+  .pg-precios .slider-track{gap:10px}
+  .pg-precios .sl-rail{position:relative;min-width:0;padding-bottom:8px}
+  /* zona de toque de 48px; la barra visible mide 10px */
+  .pg-precios .slider-track input[type=range]{display:block;width:100%;height:48px;margin:0;padding:0;background:none;touch-action:pan-y}
+  .pg-precios .slider-track input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ink) var(--rp,50%),rgba(24,24,24,.18) var(--rp,50%))}
+  .pg-precios .slider-track input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--ink) var(--rp,50%),rgba(24,24,24,.18) var(--rp,50%))}
+  .pg-precios .slider-track input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-9px;border-width:6px;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+  .pg-precios .slider-track input[type=range]::-moz-range-thumb{width:16px;height:16px;border-width:6px}
+  .pg-precios .sl-rail.drag input[type=range]::-webkit-slider-thumb{transform:scale(1.2);box-shadow:0 0 0 9px rgba(24,24,24,.14),0 8px 18px -6px rgba(24,24,24,.5)}
+  /* escala: cada marca es una foto; las más largas marcan los múltiplos de 5 y las ya recorridas se oscurecen */
+  .pg-precios .sl-ticks{display:flex;justify-content:space-between;align-items:flex-end;position:absolute;left:14px;right:14px;bottom:0;height:8px;pointer-events:none}
+  .pg-precios .sl-ticks i{display:block;width:2px;height:4px;margin:0 -1px;border-radius:2px;background:rgba(24,24,24,.22);transition:background .15s}
+  .pg-precios .sl-ticks i.big{height:8px}
+  .pg-precios .sl-ticks i.f{background:rgba(24,24,24,.6)}
+  .pg-precios .slider-block:not(.slider-block--main) .sl-ticks{display:none}
+  /* botones − y +: contorno fino, como el botón de borde de la página */
+  .pg-precios .sl-step{position:relative;width:40px;height:40px;background:transparent;border:1.5px solid var(--ink);color:var(--ink);font-size:22px;transition:background .2s,color .2s,transform .16s var(--ease)}
+  .pg-precios .sl-step::after{content:"";position:absolute;inset:-4px}
+  .pg-precios .sl-step:active{background:var(--ink);color:var(--paper);transform:scale(.9)}
+  .pg-precios .slider-block:not(.slider-block--main) .sl-step{width:36px;height:36px;font-size:20px}
 }
-@media(max-width:360px){.pg-precios .dial{height:60px}}
-  /* la etiqueta de la marca activa queda tapada por el indicador central */
+
+/* Ronda 7: sin botones − y +, aviso de la cantidad más elegida fuera de la tarjeta, textos secundarios más chicos */
 @media(max-width:880px){
-  .pg-precios .dial-t.big.on::after{opacity:0}
-  .pg-precios .foot{display:none}
+  /* un toque rápido en la página ya no amplía la pantalla; el zoom con dos dedos sigue disponible */
+  .pg-precios{touch-action:manipulation}
+  .pg-precios .slider-track{display:block}
+  .pg-precios .sl-step{display:none}
+  #panelSesion .slider-block--main{margin-bottom:6px}
+  .pg-precios .rango-tip{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:8px;width:auto;min-height:36px;margin:0 0 14px;padding:0 8px;border:0;border-radius:0;background:none;color:var(--muted);font:500 12px/1.25 var(--f);text-align:left}
+  .pg-precios .rango-tip::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;translate:0 -50%}
+  .pg-precios .rango-tip b{padding:0;border-radius:0;background:none;color:var(--ink);font-size:12px;font-weight:600;text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:2px;text-underline-offset:4px}
+  .pg-precios .rango-tip:active{transform:none;opacity:.7}
+  .pg-precios .toggle-desc{font-size:13px;line-height:1.4}
+  .pg-precios .slider-hint{font-size:11.5px}
+  .pg-precios .extras-sub{font-size:11.5px}
+  .pg-precios .extra-desc{font-size:12px}
 }

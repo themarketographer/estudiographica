@@ -111,22 +111,22 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
       <div id="panelSesion">
         <div class="slider-block slider-block--main">
           <div class="slider-head">
-            <span class="slider-lbl"><span class="slider-label">Cantidad de fotos</span><span class="slider-hint">Desliza o usa los botones</span></span>
+            <span class="slider-lbl"><span class="slider-label">Cantidad de fotos</span><span class="slider-hint">Desliza para elegir</span></span>
             <span class="slider-value" id="fotosValue">15 fotos</span>
           </div>
-          <div class="slider-track" style="--n:42"><button type="button" class="sl-step" data-step="-1" aria-label="Una menos">−</button><input type="range" id="fotosSlider" aria-label="Cantidad de fotos" min="8" max="50" step="1" value="15" /><button type="button" class="sl-step" data-step="1" aria-label="Una más">+</button></div>
-          <button type="button" class="rango-tip" id="tipSesion" data-set="15">La mayoría de restaurantes elige 15 fotos <b>Elegir 15</b></button>
+          <div class="slider-track" style="--n:42"><div class="sl-rail"><input type="range" id="fotosSlider" aria-label="Cantidad de fotos" min="8" max="50" step="1" value="15" /></div></div>
         </div>
+        <button type="button" class="rango-tip" id="tipSesion" data-set="15">La mayoría elige 15 fotos <b>Elegir 15</b></button>
       </div>
 
       <!-- PLAN -->
       <div id="panelPlan" style="display:none;">
         <div class="slider-block slider-block--main">
           <div class="slider-head">
-            <span class="slider-lbl"><span class="slider-label">Fotos mensuales</span><span class="slider-hint">Desliza o usa los botones</span></span>
+            <span class="slider-lbl"><span class="slider-label">Fotos mensuales</span><span class="slider-hint">Desliza para elegir</span></span>
             <span class="slider-value" id="planFotosValue">16 fotos/mes</span>
           </div>
-          <div class="slider-track" style="--n:18"><button type="button" class="sl-step" data-step="-1" aria-label="Una menos">−</button><input type="range" id="planFotosSlider" aria-label="Fotos mensuales" min="8" max="26" step="1" value="16" /><button type="button" class="sl-step" data-step="1" aria-label="Una más">+</button></div>
+          <div class="slider-track" style="--n:18"><div class="sl-rail"><input type="range" id="planFotosSlider" aria-label="Fotos mensuales" min="8" max="26" step="1" value="16" /></div></div>
         </div>
         <div class="slider-block">
           <div class="slider-head"><span class="slider-label">Duración del plan</span></div>
@@ -145,7 +145,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
             <span class="slider-label">Videos publicitarios por mes</span>
             <span class="slider-value" id="reelsValue">4 videos publicitarios por mes</span>
           </div>
-<div class="slider-track" style="--n:8"><button type="button" class="sl-step" data-step="-1" aria-label="Una menos">−</button><input type="range" id="reelsSlider" aria-label="Videos publicitarios por mes" min="4" max="12" step="1" value="4" /><button type="button" class="sl-step" data-step="1" aria-label="Una más">+</button></div>
+<div class="slider-track" style="--n:8"><div class="sl-rail"><input type="range" id="reelsSlider" aria-label="Videos publicitarios por mes" min="4" max="12" step="1" value="4" /></div></div>
         </div>
       </div>
 
@@ -1004,6 +1004,6 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
 
   <script src="/assets/js/button-states.js" defer></script>
 <script src="/assets/js/eg-ui.js" defer></script>
-<script src="/assets/js/eg-dial.js" defer></script>
+<script src="/assets/js/eg-slider.js" defer></script>
 </body>
 </html>
