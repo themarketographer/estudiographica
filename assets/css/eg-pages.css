@@ -817,3 +817,30 @@ body.con-barra .wrap{padding-bottom:110px}
   .nav .brand,.pg-precios .extra-info,.split-hint-link,.wa-link,footer a,.crumbs a,.breadcrumb a,nav[aria-label*="migas" i] a{position:relative}
   .nav .brand::after,.pg-precios .extra-info::after,.split-hint-link::after,.wa-link::after,footer a::after,.crumbs a::after,.breadcrumb a::after,nav[aria-label*="migas" i] a::after{content:"";position:absolute;left:-8px;right:-8px;top:50%;height:calc(100% + 16px);min-height:44px;translate:0 -50%}
 }
+
+/* Ronda 5: dial horizontal en lugar de slider (celular) */
+.dial{display:none}
+@media(max-width:880px){
+  .pg-precios .slider-track input[type=range]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;padding:0;overflow:hidden}
+  .pg-precios .slider-track::after{display:none}
+  .pg-precios .slider-track{gap:6px}
+  .pg-precios .dial{display:block;position:relative;min-width:0;height:64px;touch-action:pan-x;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+  .pg-precios .dial-scroll{display:flex;align-items:flex-end;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;cursor:grab}
+  .pg-precios .dial-scroll::-webkit-scrollbar{display:none}
+  .pg-precios .dial-sp{flex:0 0 calc(50% - 7px);height:1px}
+  .pg-precios .dial-t{position:relative;flex:0 0 14px;height:20px;scroll-snap-align:center;scroll-snap-stop:always;display:block}
+  .pg-precios .dial-t::before{content:"";position:absolute;left:50%;bottom:6px;width:2px;height:12px;margin-left:-1px;border-radius:2px;background:rgba(24,24,24,.35);transition:background .15s,height .15s}
+  .pg-precios .dial-t.big{height:36px}
+  .pg-precios .dial-t.big::before{height:22px;background:rgba(24,24,24,.6)}
+  .pg-precios .dial-t.big::after{content:attr(data-n);position:absolute;left:50%;bottom:34px;translate:-50% 0;font:600 11px/1 var(--f);color:rgba(24,24,24,.6);font-variant-numeric:tabular-nums}
+  .pg-precios .dial-t.on::before{background:var(--ink)}
+  /* marca central fija, siempre visible */
+  .pg-precios .dial::after{content:"";position:absolute;left:50%;bottom:3px;width:4px;height:40px;margin-left:-2px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--y);pointer-events:none}
+  .pg-precios .dial::before{content:"";position:absolute;left:50%;bottom:46px;width:0;height:0;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0;pointer-events:none;z-index:1}
+}
+@media(max-width:360px){.pg-precios .dial{height:60px}}
+  /* la etiqueta de la marca activa queda tapada por el indicador central */
+@media(max-width:880px){
+  .pg-precios .dial-t.big.on::after{opacity:0}
+  .pg-precios .foot{display:none}
+}

@@ -306,13 +306,34 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
 
     // Barra flotante expandible (celular): al tocar la flecha se abre el detalle
     // de la cotización (qué incluye + descargar imagen + WhatsApp) sobre la misma barra.
-    function abrirSheet(abrir) {
+    var sheetAuto = false;
+    function abrirSheet(abrir, auto) {
+      sheetAuto = !!(abrir && auto);
       egStickyBar.classList.toggle('open', abrir);
-      egSheetVeil.classList.toggle('on', abrir);
+      egSheetVeil.classList.toggle('on', abrir && !auto);
       egStickyToggle.setAttribute('aria-expanded', abrir ? 'true' : 'false');
       document.getElementById('egStripTxt').textContent = abrir ? 'Ocultar detalle' : 'Ver qué incluye';
       if (abrir) ocultarHint();
     }
+    // Al llegar al final de la página el detalle se abre solo, y al subir se vuelve a cerrar.
+    // Si la persona lo cierra a mano estando abajo, no se reabre hasta que salga del final.
+    (function () {
+      var alFondo = false, tick = false;
+      function revisar() {
+        tick = false;
+        if (!window.matchMedia('(max-width:880px)').matches) return;
+        var max = document.documentElement.scrollHeight - window.innerHeight, y = window.scrollY;
+        if (max < 200) return;
+        if (y >= max - 24 && !alFondo) {
+          alFondo = true;
+          if (!egStickyBar.classList.contains('open') && !document.body.classList.contains('eg-modal-open')) abrirSheet(true, true);
+        } else if (y < max - 70 && alFondo) {
+          alFondo = false;
+          if (sheetAuto && egStickyBar.classList.contains('open')) abrirSheet(false);
+        }
+      }
+      window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(revisar); } }, { passive: true });
+    })();
     // Globo de ayuda: aparece una vez, cuando el visitante baja hasta los extras.
     var egHint = document.getElementById('egHint'), hintVisto = false;
     function ocultarHint() { hintVisto = true; egHint.classList.remove('on'); }
@@ -979,6 +1000,7 @@ addEventListener('load',function(){setTimeout(cargar,2500);});})();
 
   <script src="/assets/js/button-states.js" defer></script>
 <script src="/assets/js/eg-ui.js" defer></script>
+<script src="/assets/js/eg-dial.js" defer></script>
 <script src="/assets/js/eg-menu.js" defer></script>
 </body>
 </html>
